@@ -51,6 +51,18 @@ class ProjectReaderTest {
     }
 
     @Test
+    void readsModernJava() throws IOException {
+        write("Modern.java", "record Modern(Object o) { int size() { return switch (o) {"
+                + " case String s when s.isEmpty() -> 0; case Point(int x, var y) -> x; default -> 1; }; } }"
+                + " record Point(int x, int y) {}");
+
+        ProjectModel project = read();
+
+        assertThat(project.unreadable()).isEmpty();
+        assertThat(project.javaSources()).hasSize(1);
+    }
+
+    @Test
     void ignoresOtherResourceFiles() throws IOException {
         write("messages.properties", "label.password=Password");
 
