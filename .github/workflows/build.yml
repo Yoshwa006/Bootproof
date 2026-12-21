@@ -11,6 +11,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      CHECK: io.github.yoshwa006:bootproof-maven-plugin:0.1.0-SNAPSHOT:check
     strategy:
       matrix:
         java: [17, 25]
@@ -21,4 +23,16 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
           cache: maven
-      - run: sh ./mvnw --batch-mode verify
+      - run: sh ./mvnw --batch-mode install
+      - name: Fixed sample passes
+        run: sh ./mvnw --batch-mode -f samples/fixed-app/pom.xml "$CHECK"
+      - name: Broken sample fails with every rule
+        run: |
+          if sh ./mvnw --batch-mode -f samples/broken-app/pom.xml "$CHECK" > scan.log 2>&1; then
+            cat scan.log
+            echo "Expected the build to fail"
+            exit 1
+          fi
+          cat scan.log
+          for rule in BP-017 BP-039 BP-068 BP-069; do grep -q "HIGH $rule" scan.log; done
+          if grep -q "not-a-real-password" scan.log; then echo "The report leaked a secret"; exit 1; fi

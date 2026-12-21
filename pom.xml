@@ -28,8 +28,8 @@
 
   <modules>
     <module>bootproof-core</module>
-    <module>bootproof-rules</module>
     <module>bootproof-testkit</module>
+    <module>bootproof-rules</module>
     <module>bootproof-maven-plugin</module>
   </modules>
 
@@ -40,6 +40,7 @@
 
     <!-- Libraries -->
     <javaparser.version>3.28.2</javaparser.version>
+    <snakeyaml.version>2.7</snakeyaml.version>
     <junit.version>6.1.3</junit.version>
     <assertj.version>3.27.7</assertj.version>
 
@@ -67,12 +68,23 @@
       </dependency>
       <dependency>
         <groupId>com.github.javaparser</groupId>
-        <artifactId>javaparser-symbol-solver-core</artifactId>
+        <artifactId>javaparser-core</artifactId>
         <version>${javaparser.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.yaml</groupId>
+        <artifactId>snakeyaml</artifactId>
+        <version>${snakeyaml.version}</version>
       </dependency>
       <dependency>
         <groupId>org.apache.maven</groupId>
         <artifactId>maven-plugin-api</artifactId>
+        <version>${maven.api.version}</version>
+        <scope>provided</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.maven</groupId>
+        <artifactId>maven-core</artifactId>
         <version>${maven.api.version}</version>
         <scope>provided</scope>
       </dependency>
