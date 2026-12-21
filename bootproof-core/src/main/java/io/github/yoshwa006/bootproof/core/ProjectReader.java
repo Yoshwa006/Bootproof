@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import org.yaml.snakeyaml.error.YAMLException;
 
-/** Reads a project's Java and Spring config files into a {@link ProjectModel}. */
+/** Reads a project's Java files, Spring config and Flyway migrations into a {@link ProjectModel}. */
 public final class ProjectReader {
 
     private final Path projectFolder;
@@ -42,7 +42,8 @@ public final class ProjectReader {
             }
         }
 
-        for (Path file : files(resourceFolders)) {
+        List<Path> resources = files(resourceFolders);
+        for (Path file : resources) {
             if (!ConfigReader.isConfigFile(file)) {
                 continue;
             }
@@ -53,7 +54,18 @@ public final class ProjectReader {
                 unreadable.add(relative(file) + ": invalid config file (" + e.getClass().getSimpleName() + ")");
             }
         }
-        return new ProjectModel(javaSources, config, unreadable);
+        DatabaseHistory database = DatabaseHistory.empty();
+        if (javaSources.stream().noneMatch(ProjectReader::isJavaMigration)) {
+            database = MigrationReader.read(resources, this::relative, unreadable);
+        } else {
+            unreadable.add("Java migrations can't be followed yet, so database checks were skipped");
+        }
+        return new ProjectModel(javaSources, config, database, unreadable);
+    }
+
+    private static boolean isJavaMigration(JavaSource source) {
+        return source.imports("org.flywaydb.core.api.migration.BaseJavaMigration")
+                || source.imports("org.flywaydb.core.api.migration.JavaMigration");
     }
 
     private static List<Path> files(List<Path> folders) throws IOException {

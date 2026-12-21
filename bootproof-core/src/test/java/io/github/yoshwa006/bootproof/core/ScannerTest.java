@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 class ScannerTest {
 
-    private static final ProjectModel EMPTY = new ProjectModel(List.of(), List.of(), List.of());
+    private static final ProjectModel EMPTY = new ProjectModel(List.of(), List.of(), DatabaseHistory.empty(), List.of());
 
     @Test
     void putsTheMostSeriousFindingFirst() {
