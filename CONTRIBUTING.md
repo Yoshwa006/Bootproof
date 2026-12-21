@@ -54,11 +54,13 @@ Use `HardcodedSecretRule` (config) or `MissingHttpTimeoutRule` (Java) as your ex
 
 ## Pull request rules
 
-- One issue per pull request.
+- Never mix two issues in one pull request. Make a new branch for each one.
+- A small issue is one pull request. A big project is one pull request for each step.
 - Write it yourself and be ready to explain every line. If you used an AI tool, you still need to understand and test it.
 - Never copy code from your employer or from a project whose licence doesn't allow it.
 - Never put real passwords, keys or customer data in tests.
-- Write `Closes #ISSUE-NUMBER` in the description.
+- Write `Closes #ISSUE-NUMBER` in the description. For a big project, write `Part of #ISSUE-NUMBER`, and use `Closes`
+  only in the last one.
 - `verify` must pass on your computer and on GitHub.
 
 If the services file conflicts with another pull request, keep both lines.
