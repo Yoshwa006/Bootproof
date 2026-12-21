@@ -1,0 +1,3 @@
+io.github.yoshwa006.bootproof.rules.ExposedActuatorRule
+io.github.yoshwa006.bootproof.rules.HardcodedSecretRule
+io.github.yoshwa006.bootproof.rules.MissingHttpTimeoutRule
