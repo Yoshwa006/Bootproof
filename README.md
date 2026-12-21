@@ -19,11 +19,9 @@ Finds Spring Boot problems that pass tests but fail in production.
 | `-Dbootproof.failOn` | `HIGH` | Lowest severity that fails the build: `LOW`, `MEDIUM`, `HIGH` or `NEVER` |
 | `-Dbootproof.skip` | `false` | Skips the scan |
 
-## Add a rule
+## Contribute
 
-1. Implement `Rule` in `bootproof-rules`.
-2. Add its class name to `META-INF/services/io.github.yoshwa006.bootproof.core.Rule`.
-3. Test good and bad code with `RuleTester`.
+Pick an open issue and read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Modules
 
