@@ -12,6 +12,7 @@ Finds Spring Boot problems that pass tests but fail in production.
 | `BP-039` | `RestTemplate`, `RestClient` or `WebClient` created with no timeout |
 | `BP-068` | Sensitive actuator endpoints exposed over HTTP |
 | `BP-069` | Passwords or keys written in Spring config |
+| [`BP-087`](docs/rules/BP-087.md) | Money stored as `double` or `float` instead of `BigDecimal` |
 
 ## Options
 
